@@ -149,7 +149,7 @@
           </div>
         </div>
 
-        <!-- 추가매수 총 시드머니 -->
+        <!-- 추가매수 총 시드머니 (Twelve Data 실시간 환율 선적용 후 저장값 복원 + 변경 시마다 저장) -->
         <div class="bg-slate-900/60 p-3.5 rounded-xl border border-slate-800 sm:col-span-2 lg:col-span-1 space-y-2">
           <div class="flex items-center justify-between gap-1.5">
             <label for="seedInput" class="block text-xs text-slate-300 font-medium">대기 시드머니 ($ · ₩)</label>
@@ -346,9 +346,8 @@
       </div>
     </section>
 
-    <!-- 기술적 보조 지표 바 (200일 이평선 이격도 · 100주 이평선 이격도 · RSI) -->
-    <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
-      <!-- 200일 이평선 이격도 -->
+    <!-- 기술적 보조 지표 바 -->
+    <section class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
       <div class="card p-4 sm:p-5 flex flex-col justify-between">
         <div>
           <div class="flex flex-wrap items-center justify-between gap-2">
@@ -386,66 +385,20 @@
             <span>+30%</span>
           </div>
           <div class="relative w-full h-2.5 bg-slate-800 rounded-full overflow-hidden">
+            <!-- 10단위 내부 눈금 가이드 -->
             <div class="absolute inset-y-0 left-[16.666%] w-[1px] bg-slate-700/70 z-10 pointer-events-none"></div>
             <div class="absolute inset-y-0 left-[33.333%] w-[1px] bg-slate-700/70 z-10 pointer-events-none"></div>
             <div class="absolute inset-y-0 left-[66.666%] w-[1px] bg-slate-700/70 z-10 pointer-events-none"></div>
             <div class="absolute inset-y-0 left-[83.333%] w-[1px] bg-slate-700/70 z-10 pointer-events-none"></div>
+            <!-- 중앙 0% 기준선 -->
             <div class="absolute inset-y-0 left-1/2 -translate-x-1/2 w-[2px] bg-slate-300/90 z-20 pointer-events-none"></div>
+            <!-- 양방향 게이지 바 (0% 기준 음수는 왼쪽, 양수는 오른쪽) -->
             <div id="sma200Bar" class="absolute top-0 bottom-0 bg-orange-500 transition-all duration-300" style="left: 37.98%; width: 12.02%;"></div>
           </div>
         </div>
       </div>
 
-      <!-- 100주 이평선 이격도 (신규 추가) -->
       <div class="card p-4 sm:p-5 flex flex-col justify-between">
-        <div>
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div class="flex flex-wrap items-center gap-1.5">
-              <span class="text-xs font-semibold text-slate-300">QQQM 100주 이평선 이격도</span>
-              <span id="wma100SourceBadge" class="text-[10px] px-2 py-0.5 rounded bg-slate-800 text-sky-400 border border-slate-700">주봉 산출</span>
-            </div>
-            <span id="wma100Badge" class="px-2 py-0.5 text-[11px] font-bold rounded-full bg-orange-500/20 text-orange-400">100주선 하회</span>
-          </div>
-
-          <div class="mt-3 flex flex-wrap items-baseline justify-between gap-2">
-            <div class="flex items-baseline gap-2">
-              <span id="wma100DisparityValue" class="text-2xl sm:text-3xl font-extrabold text-orange-400">-4.80%</span>
-              <span id="wma100DiffDollar" class="text-xs text-slate-400">(-$12.67)</span>
-            </div>
-            <div class="text-xs bg-slate-900/80 px-2.5 py-1.5 rounded-lg border border-slate-800">
-              <span class="text-slate-400">100주선: </span>
-              <strong id="wma100PriceValue" class="text-white font-bold">$263.90</strong>
-            </div>
-          </div>
-
-          <p id="wma100Desc" class="text-xs text-slate-400 mt-2 leading-relaxed">
-            중장기 주봉 추세선(100주 이평선) 아래 구간 · 주봉 지지 및 분할매수 기회 점검
-          </p>
-        </div>
-
-        <div class="mt-4">
-          <div class="flex justify-between text-[11px] text-slate-500 mb-1 tabular-nums">
-            <span>-30%</span>
-            <span>-20%</span>
-            <span>-10%</span>
-            <span class="text-slate-300 font-bold">0%</span>
-            <span>+10%</span>
-            <span>+20%</span>
-            <span>+30%</span>
-          </div>
-          <div class="relative w-full h-2.5 bg-slate-800 rounded-full overflow-hidden">
-            <div class="absolute inset-y-0 left-[16.666%] w-[1px] bg-slate-700/70 z-10 pointer-events-none"></div>
-            <div class="absolute inset-y-0 left-[33.333%] w-[1px] bg-slate-700/70 z-10 pointer-events-none"></div>
-            <div class="absolute inset-y-0 left-[66.666%] w-[1px] bg-slate-700/70 z-10 pointer-events-none"></div>
-            <div class="absolute inset-y-0 left-[83.333%] w-[1px] bg-slate-700/70 z-10 pointer-events-none"></div>
-            <div class="absolute inset-y-0 left-1/2 -translate-x-1/2 w-[2px] bg-slate-300/90 z-20 pointer-events-none"></div>
-            <div id="wma100Bar" class="absolute top-0 bottom-0 bg-orange-500 transition-all duration-300" style="left: 42.00%; width: 8.00%;"></div>
-          </div>
-        </div>
-      </div>
-
-      <!-- RSI (14일 기준) -->
-      <div class="card p-4 sm:p-5 flex flex-col justify-between md:col-span-2 lg:col-span-1">
         <div>
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div class="flex flex-wrap items-center gap-1.5">
@@ -731,7 +684,6 @@
 
     let qqqmDailyCloses = [];
     let qqqmSma200Live = 270.75;
-    let qqqmSma100Live = 263.90;
     let liveUsdKrwRate = 1400;
     let annualDividendValue = 0;
     let isSyncingAll = false;
@@ -1251,18 +1203,16 @@
         const quoteUrl = `https://api.twelvedata.com/quote?symbol=QQQM&apikey=${TWELVE_DATA_API_KEY}`;
         const qqqmAthUrl = `https://api.twelvedata.com/time_series?symbol=QQQM&interval=1month&outputsize=120&apikey=${TWELVE_DATA_API_KEY}`;
         const qqqmDaily250Url = `https://api.twelvedata.com/time_series?symbol=QQQM&interval=1day&outputsize=250&apikey=${TWELVE_DATA_API_KEY}`;
-        const qqqmWeekly150Url = `https://api.twelvedata.com/time_series?symbol=QQQM&interval=1week&outputsize=150&apikey=${TWELVE_DATA_API_KEY}`;
         const qqqDailyRecentUrl = `https://api.twelvedata.com/time_series?symbol=QQQ&interval=1day&outputsize=5000&apikey=${TWELVE_DATA_API_KEY}`;
         const qqqDailyEarlyUrl = `https://api.twelvedata.com/time_series?symbol=QQQ&interval=1day&start_date=1999-03-10&end_date=2007-06-01&outputsize=5000&apikey=${TWELVE_DATA_API_KEY}`;
 
         const fxFastPromise = applyLiveUsdKrwImmediately();
 
-        const [quoteRes, fetchedUsdKrw, qqqmAthRes, qqqmDailyRes, qqqmWeeklyRes, qqqRecentRes, qqqEarlyRes, sheetResultText, fgResultText] = await Promise.all([
+        const [quoteRes, fetchedUsdKrw, qqqmAthRes, qqqmDailyRes, qqqRecentRes, qqqEarlyRes, sheetResultText, fgResultText] = await Promise.all([
           fetch(quoteUrl, { cache: 'no-store' }).then(r => r.json()),
           fxFastPromise,
           fetch(qqqmAthUrl, { cache: 'no-store' }).then(r => r.json()),
           fetch(qqqmDaily250Url, { cache: 'no-store' }).then(r => r.json()),
-          fetch(qqqmWeekly150Url, { cache: 'no-store' }).then(r => r.json()),
           fetch(qqqDailyRecentUrl, { cache: 'no-store' }).then(r => r.json()),
           fetch(qqqDailyEarlyUrl, { cache: 'no-store' }).then(r => r.json()),
           fetchSheetData(),
@@ -1326,22 +1276,6 @@
             document.getElementById('sma200SourceBadge').innerText = `QQQM ${window200.length}일 실측`;
             document.getElementById('rsiSourceBadge').innerText = 'QQQM 일봉 실측';
             updatedItems.push(`200일선($${qqqmSma200Live.toFixed(2)})`);
-          }
-        }
-
-        if (qqqmWeeklyRes && Array.isArray(qqqmWeeklyRes.values) && qqqmWeeklyRes.values.length > 0) {
-          const orderedWeeks = [...qqqmWeeklyRes.values]
-            .reverse()
-            .map(v => parseFloat(v.close))
-            .filter(v => !isNaN(v));
-
-          if (orderedWeeks.length > 0) {
-            const window100 = orderedWeeks.slice(-100);
-            const sum100 = window100.reduce((acc, val) => acc + val, 0);
-            qqqmSma100Live = sum100 / window100.length;
-
-            document.getElementById('wma100SourceBadge').innerText = `QQQM ${window100.length}주 실측`;
-            updatedItems.push(`100주선($${qqqmSma100Live.toFixed(2)})`);
           }
         }
 
@@ -1620,109 +1554,62 @@
       return { shares, effectivePrincipal, effectiveAvgPrice };
     }
 
-    function applyCenteredDisparityGauge(barEl, disparityPct) {
+    function updateTechnicalIndicators(price, ath) {
+      const sma200 = qqqmSma200Live > 0 ? qqqmSma200Live : ath * 0.862;
+      const disparityPct = ((price - sma200) / sma200) * 100;
+      const diffDollar = price - sma200;
+
+      const dispEl = document.getElementById('sma200DisparityValue');
+      const diffDollarEl = document.getElementById('sma200DiffDollar');
+      const smaPriceEl = document.getElementById('sma200PriceValue');
+      const smaBadgeEl = document.getElementById('sma200Badge');
+      const smaDescEl = document.getElementById('sma200Desc');
+      const smaBarEl = document.getElementById('sma200Bar');
+
+      dispEl.innerText = `${disparityPct >= 0 ? '+' : ''}${disparityPct.toFixed(2)}%`;
+      diffDollarEl.innerText = `(${diffDollar >= 0 ? '+' : '-'}$${Math.abs(diffDollar).toFixed(2)})`;
+      smaPriceEl.innerText = `$${formatCommaNumber(sma200, 2)}`;
+
+      // 중앙 0% (50%) 기준: 음수(-)는 왼쪽, 양수(+)는 오른쪽, 범위 -30% ~ +30%
       const clampedDisparity = Math.min(30, Math.max(-30, disparityPct));
       const halfSpanPct = (Math.abs(clampedDisparity) / 30) * 50;
 
       if (disparityPct < 0) {
-        barEl.style.left = `${(50 - halfSpanPct).toFixed(2)}%`;
-        barEl.style.width = `${halfSpanPct.toFixed(2)}%`;
-        barEl.style.borderRadius = '9999px 0 0 9999px';
+        smaBarEl.style.left = `${(50 - halfSpanPct).toFixed(2)}%`;
+        smaBarEl.style.width = `${halfSpanPct.toFixed(2)}%`;
+        smaBarEl.style.borderRadius = '9999px 0 0 9999px';
       } else {
-        barEl.style.left = '50%';
-        barEl.style.width = `${halfSpanPct.toFixed(2)}%`;
-        barEl.style.borderRadius = '0 9999px 9999px 0';
-      }
-    }
-
-    function updateTechnicalIndicators(price, ath) {
-      // 1) 200일 이평선 이격도
-      const sma200 = qqqmSma200Live > 0 ? qqqmSma200Live : ath * 0.862;
-      const disparity200Pct = ((price - sma200) / sma200) * 100;
-      const diff200Dollar = price - sma200;
-
-      const disp200El = document.getElementById('sma200DisparityValue');
-      const diff200DollarEl = document.getElementById('sma200DiffDollar');
-      const sma200PriceEl = document.getElementById('sma200PriceValue');
-      const sma200BadgeEl = document.getElementById('sma200Badge');
-      const sma200DescEl = document.getElementById('sma200Desc');
-      const sma200BarEl = document.getElementById('sma200Bar');
-
-      disp200El.innerText = `${disparity200Pct >= 0 ? '+' : ''}${disparity200Pct.toFixed(2)}%`;
-      diff200DollarEl.innerText = `(${diff200Dollar >= 0 ? '+' : '-'}$${Math.abs(diff200Dollar).toFixed(2)})`;
-      sma200PriceEl.innerText = `$${formatCommaNumber(sma200, 2)}`;
-      applyCenteredDisparityGauge(sma200BarEl, disparity200Pct);
-
-      if (disparity200Pct <= -10) {
-        sma200BadgeEl.innerText = '200일선 -10%↓ 투매권';
-        sma200BadgeEl.className = 'px-2 py-0.5 text-[11px] font-bold rounded-full bg-rose-500/20 text-rose-400';
-        disp200El.className = 'text-2xl sm:text-3xl font-extrabold text-rose-400';
-        sma200BarEl.className = 'absolute top-0 bottom-0 bg-gradient-to-l from-amber-400 via-orange-500 to-rose-500 transition-all duration-300';
-        sma200DescEl.innerText = '장기 추세선 대비 큰 폭의 할인 구간 · 역발상 분할매수 매력 높음';
-      } else if (disparity200Pct < 0) {
-        sma200BadgeEl.innerText = '200일선 하회';
-        sma200BadgeEl.className = 'px-2 py-0.5 text-[11px] font-bold rounded-full bg-orange-500/20 text-orange-400';
-        disp200El.className = 'text-2xl sm:text-3xl font-extrabold text-orange-400';
-        sma200BarEl.className = 'absolute top-0 bottom-0 bg-gradient-to-l from-amber-400 to-orange-500 transition-all duration-300';
-        sma200DescEl.innerText = '장기 추세선(200일 이평선) 아래 구간 · 하회 폭 확대 시 분할매수 유리';
-      } else if (disparity200Pct <= 8) {
-        sma200BadgeEl.innerText = '200일선 상회 (안정)';
-        sma200BadgeEl.className = 'px-2 py-0.5 text-[11px] font-bold rounded-full bg-emerald-500/20 text-emerald-400';
-        disp200El.className = 'text-2xl sm:text-3xl font-extrabold text-emerald-400';
-        sma200BarEl.className = 'absolute top-0 bottom-0 bg-gradient-to-r from-emerald-400 to-teal-400 transition-all duration-300';
-        sma200DescEl.innerText = '장기 상승 추세 유지 구간 · 200일선 부근 눌림목 여부 확인';
-      } else {
-        sma200BadgeEl.innerText = '200일선 이격 과열';
-        sma200BadgeEl.className = 'px-2 py-0.5 text-[11px] font-bold rounded-full bg-sky-500/20 text-sky-400';
-        disp200El.className = 'text-2xl sm:text-3xl font-extrabold text-sky-300';
-        sma200BarEl.className = 'absolute top-0 bottom-0 bg-gradient-to-r from-emerald-400 via-sky-400 to-indigo-400 transition-all duration-300';
-        sma200DescEl.innerText = '200일선 대비 이격도가 높음 · 추격매수보다 조정 대기 권장';
+        smaBarEl.style.left = '50%';
+        smaBarEl.style.width = `${halfSpanPct.toFixed(2)}%`;
+        smaBarEl.style.borderRadius = '0 9999px 9999px 0';
       }
 
-      // 2) 100주 이평선 이격도
-      const wma100 = qqqmSma100Live > 0 ? qqqmSma100Live : ath * 0.84;
-      const disparity100Pct = ((price - wma100) / wma100) * 100;
-      const diff100Dollar = price - wma100;
-
-      const disp100El = document.getElementById('wma100DisparityValue');
-      const diff100DollarEl = document.getElementById('wma100DiffDollar');
-      const wma100PriceEl = document.getElementById('wma100PriceValue');
-      const wma100BadgeEl = document.getElementById('wma100Badge');
-      const wma100DescEl = document.getElementById('wma100Desc');
-      const wma100BarEl = document.getElementById('wma100Bar');
-
-      disp100El.innerText = `${disparity100Pct >= 0 ? '+' : ''}${disparity100Pct.toFixed(2)}%`;
-      diff100DollarEl.innerText = `(${diff100Dollar >= 0 ? '+' : '-'}$${Math.abs(diff100Dollar).toFixed(2)})`;
-      wma100PriceEl.innerText = `$${formatCommaNumber(wma100, 2)}`;
-      applyCenteredDisparityGauge(wma100BarEl, disparity100Pct);
-
-      if (disparity100Pct <= -10) {
-        wma100BadgeEl.innerText = '100주선 -10%↓ 투매권';
-        wma100BadgeEl.className = 'px-2 py-0.5 text-[11px] font-bold rounded-full bg-rose-500/20 text-rose-400';
-        disp100El.className = 'text-2xl sm:text-3xl font-extrabold text-rose-400';
-        wma100BarEl.className = 'absolute top-0 bottom-0 bg-gradient-to-l from-amber-400 via-orange-500 to-rose-500 transition-all duration-300';
-        wma100DescEl.innerText = '주봉 100주선 대비 큰 폭 할인 구간 · 중장기 분할매수 매력 높음';
-      } else if (disparity100Pct < 0) {
-        wma100BadgeEl.innerText = '100주선 하회';
-        wma100BadgeEl.className = 'px-2 py-0.5 text-[11px] font-bold rounded-full bg-orange-500/20 text-orange-400';
-        disp100El.className = 'text-2xl sm:text-3xl font-extrabold text-orange-400';
-        wma100BarEl.className = 'absolute top-0 bottom-0 bg-gradient-to-l from-amber-400 to-orange-500 transition-all duration-300';
-        wma100DescEl.innerText = '중장기 주봉 추세선(100주 이평선) 아래 구간 · 주봉 지지 및 분할매수 기회 점검';
-      } else if (disparity100Pct <= 10) {
-        wma100BadgeEl.innerText = '100주선 상회 (안정)';
-        wma100BadgeEl.className = 'px-2 py-0.5 text-[11px] font-bold rounded-full bg-emerald-500/20 text-emerald-400';
-        disp100El.className = 'text-2xl sm:text-3xl font-extrabold text-emerald-400';
-        wma100BarEl.className = 'absolute top-0 bottom-0 bg-gradient-to-r from-emerald-400 to-teal-400 transition-all duration-300';
-        wma100DescEl.innerText = '중장기 주봉 상승 추세 유지 구간 · 100주선 근접 조정 여부 확인';
+      if (disparityPct <= -10) {
+        smaBadgeEl.innerText = '200일선 -10%↓ 투매권';
+        smaBadgeEl.className = 'px-2 py-0.5 text-[11px] font-bold rounded-full bg-rose-500/20 text-rose-400';
+        dispEl.className = 'text-2xl sm:text-3xl font-extrabold text-rose-400';
+        smaBarEl.className = 'absolute top-0 bottom-0 bg-gradient-to-l from-amber-400 via-orange-500 to-rose-500 transition-all duration-300';
+        smaDescEl.innerText = '장기 추세선 대비 큰 폭의 할인 구간 · 역발상 분할매수 매력 높음';
+      } else if (disparityPct < 0) {
+        smaBadgeEl.innerText = '200일선 하회';
+        smaBadgeEl.className = 'px-2 py-0.5 text-[11px] font-bold rounded-full bg-orange-500/20 text-orange-400';
+        dispEl.className = 'text-2xl sm:text-3xl font-extrabold text-orange-400';
+        smaBarEl.className = 'absolute top-0 bottom-0 bg-gradient-to-l from-amber-400 to-orange-500 transition-all duration-300';
+        smaDescEl.innerText = '장기 추세선(200일 이평선) 아래 구간 · 하회 폭 확대 시 분할매수 유리';
+      } else if (disparityPct <= 8) {
+        smaBadgeEl.innerText = '200일선 상회 (안정)';
+        smaBadgeEl.className = 'px-2 py-0.5 text-[11px] font-bold rounded-full bg-emerald-500/20 text-emerald-400';
+        dispEl.className = 'text-2xl sm:text-3xl font-extrabold text-emerald-400';
+        smaBarEl.className = 'absolute top-0 bottom-0 bg-gradient-to-r from-emerald-400 to-teal-400 transition-all duration-300';
+        smaDescEl.innerText = '장기 상승 추세 유지 구간 · 200일선 부근 눌림목 여부 확인';
       } else {
-        wma100BadgeEl.innerText = '100주선 이격 과열';
-        wma100BadgeEl.className = 'px-2 py-0.5 text-[11px] font-bold rounded-full bg-sky-500/20 text-sky-400';
-        disp100El.className = 'text-2xl sm:text-3xl font-extrabold text-sky-300';
-        wma100BarEl.className = 'absolute top-0 bottom-0 bg-gradient-to-r from-emerald-400 via-sky-400 to-indigo-400 transition-all duration-300';
-        wma100DescEl.innerText = '100주선 대비 이격도가 높음 · 추격매수보다 시드 비축 권장';
+        smaBadgeEl.innerText = '200일선 이격 과열';
+        smaBadgeEl.className = 'px-2 py-0.5 text-[11px] font-bold rounded-full bg-sky-500/20 text-sky-400';
+        dispEl.className = 'text-2xl sm:text-3xl font-extrabold text-sky-300';
+        smaBarEl.className = 'absolute top-0 bottom-0 bg-gradient-to-r from-emerald-400 via-sky-400 to-indigo-400 transition-all duration-300';
+        smaDescEl.innerText = '200일선 대비 이격도가 높음 · 추격매수보다 조정 대기 권장';
       }
 
-      // 3) RSI (14일 기준)
       let rsiVal = null;
       if (qqqmDailyCloses.length > 14) {
         const seriesForRsi = [...qqqmDailyCloses];
